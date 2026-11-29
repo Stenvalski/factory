@@ -45,3 +45,7 @@ PR per issue. See `.claude/skills/factory/SKILL.md`.
 /factory dashboard    start the dashboard and open it
 /factory <anything>   ask about jobs, give feedback, file a feature
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
