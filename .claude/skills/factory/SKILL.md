@@ -1,6 +1,6 @@
 ---
 name: factory
-description: Run the software factory on GitHub issues. Use when the user types /factory run, /factory run <n>, or /factory followed by anything else (a question, feedback on a job, or a new feature). The session that runs it becomes the one orchestrator for every job.
+description: Run the software factory on GitHub issues. Use when the user types /factory run, /factory run <n>, /factory dashboard, or /factory followed by anything else (a question, feedback on a job, or a new feature). The session that runs it becomes the one orchestrator for every job.
 ---
 
 # Factory
@@ -15,6 +15,7 @@ tell the user; never work around it.
 ```
 /factory run          drain the queue: every open `factory` issue, `concurrency` at a time; also resumes
 /factory run <n>      run one issue now
+/factory dashboard    start the dashboard (if not running) and open it
 /factory <anything>   talk to the factory: ask about jobs, give feedback, file a feature
 ```
 
@@ -191,6 +192,10 @@ as `resume`: run `factory/bin/job advance <id> intake` and go to **intake**.
 Run one issue with the same steps, starting with `factory/bin/dashboard`. If `factory/bin/job queue` shows a job for
 it, resume that job; otherwise `factory/bin/job create <n>`. Finish with the
 summary line for that job.
+
+## /factory dashboard
+
+Run `factory/bin/dashboard` and print its URL. Nothing else: no queue, no jobs.
 
 ## /factory <anything>
 
