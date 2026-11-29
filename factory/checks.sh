@@ -5,19 +5,12 @@
 # the working directory. Keep it fast, deterministic and non-interactive: no
 # watch modes, no prompts, nothing that rewrites files.
 #
-# Mirrors .github/workflows/lint.yml and tests.yml. The tests need a local
-# Postgres whose user may create databases (defaults: localhost:5432, $USER).
+# TODO(project): mirror your CI here: install dependencies (a fresh worktree has
+# none), then lint, format check and tests. For example:
+#   uv venv -q && uv pip install -q -r requirements.txt
+#   .venv/bin/ruff check . && .venv/bin/ruff format --check .
+#   .venv/bin/pytest tests -q
 set -euo pipefail
 
-export PGHOST="${PGHOST:-localhost}" PGPORT="${PGPORT:-5432}" PGUSER="${PGUSER:-$USER}"
-export PGOPTIONS="-c search_path=rdb,dq"
-
-# A fresh worktree has no virtualenv.
-[ -x .venv/bin/python ] || uv venv -q --python 3.12
-uv pip install -q -r requirements.txt -r requirements-dev.txt
-
-.venv/bin/ruff check .
-.venv/bin/ruff format --check .
-bunx @biomejs/biome@2.6.9 check assets
-
-.venv/bin/pytest tests -q
+echo "factory/checks.sh: not configured for this repo yet" >&2
+exit 1

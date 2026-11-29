@@ -30,13 +30,12 @@ is in the main checkout; your one file goes there.
 
 ## Look at it
 
-If the change shows up on a page, use it like a user would, with the
-verify-rdb driver in the worktree: read `.claude/skills/verify-rdb/SKILL.md`
-first. It starts a private app, throw-away database and headless Chromium on a
-free port (ignore your port), so saving edits there is safe. Set
-`RDB_VERIFY_NAME=<job-id>-ux` on every `control-rdb` call, so other jobs'
-reviewers never drive your browser. When you're done, run `control-rdb stop`
-with the same name. Never kill processes by name.
+If the change shows up on a page, use it like a user would, in the worktree.
+TODO(project): name the skill that starts a private copy of the app and a
+headless browser, e.g. `.claude/skills/verify-app/SKILL.md`; read it first.
+It should start the app with throw-away data, so saving edits is safe, on a free port (ignore your port) under a name
+unique to you (`<job-id>-ux`), so other jobs never drive your browser, and
+stop it with that name when you're done. Never kill processes by name.
 
 ## What to look for
 

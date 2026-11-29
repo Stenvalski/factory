@@ -27,9 +27,8 @@ that, scoped so it can land as one small pull request.
 
 ## Decide
 
-This project is an internal Dash + AG Grid app for staff who maintain reference data
-(requirements and documents) in Postgres: grid editing, bulk Excel import/export and a
-data-quality worklist. Requests outside that don't belong.
+This project is TODO(project): one or two sentences on what the project is, who
+uses it and what it does. Requests outside that don't belong.
 
 - **ACCEPT** when the request is clear, fits the project, and can be built and
   reviewed as one pull request. If it is too big, accept a smaller first slice

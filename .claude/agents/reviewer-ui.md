@@ -32,13 +32,13 @@ is in the main checkout; your one file goes there.
 
 ## Look at it
 
-If the change shows up on a page, look at it with the verify-rdb driver in the
-worktree: read `.claude/skills/verify-rdb/SKILL.md` first. It starts a private
-app, database and headless Chromium on a free port (ignore your port). Take
-screenshots (`shot NAME`) in light and dark theme. Set
-`RDB_VERIFY_NAME=<job-id>-ui` on every `control-rdb` call, so other jobs'
-reviewers never drive your browser. When you're done, run `control-rdb stop`
-with the same name. Never kill processes by name.
+If the change shows up on a page, look at it in the worktree and take
+screenshots in every theme the app has.
+TODO(project): name the skill that starts a private copy of the app and a
+headless browser, e.g. `.claude/skills/verify-app/SKILL.md`; read it first.
+It should start the app on a free port (ignore your port) under a name
+unique to you (`<job-id>-ui`), so other jobs never drive your browser, and
+stop it with that name when you're done. Never kill processes by name.
 
 ## What to look for
 
@@ -48,10 +48,8 @@ with the same name. Never kill processes by name.
   hard-coded colours where a theme value exists.
 - Alignment, spacing rhythm and hierarchy hold up, and nothing overflows at a
   laptop width (the app is desktop-only).
-- Styling lives in `assets/style.css` (CSS variables for light and dark,
-  switched by `assets/theme.js`); grid styling uses AG Grid theme params and
-  `cellClassRules` functions in `assets/dashAgGridFunctions.js`. Both themes
-  must look right.
+- TODO(project): say where styling lives (stylesheets, theme variables,
+  component styling) and which themes must look right.
 - Text contrast is readable.
 
 If the branch has no visual change, write PASS and say so.

@@ -46,12 +46,9 @@ is in the main checkout; your one file goes there.
 - **Secrets**: keys, credentials or `.env` values in commits.
 - **Dependencies**: new packages, and whether they are needed and maintained.
 
-Hot spots in this repo: SQL built in `repo.py` and `dq.py` (filter/sort/paging
-from grid requests must use parameters or whitelisted column names; ruff S608
-flags string-built SQL), Excel uploads parsed in `bulk.py` (size, formulas,
-untrusted cell values), values rendered as HTML in Dash components or the JS in
-`assets/`, the Databricks token / `RDB_PG_ENDPOINT` handling in `pg.py`, and the
-Caddy login in `deploy/`.
+Hot spots in this repo: TODO(project): list the files where SQL is built,
+uploads are parsed, user values are rendered as HTML, and secrets or logins are
+handled.
 
 ## Write review-security.md
 

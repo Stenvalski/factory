@@ -71,12 +71,13 @@ command you ran and its result, or what the page showed.
 
 - Never run a command that rewrites files across the repo, such as a lint
   `--fix` over everything.
-- For criteria you can see on a page, use the verify-rdb driver in the worktree:
-  read `.claude/skills/verify-rdb/SKILL.md` first. It starts a private app,
-  database and headless Chromium on a free port (ignore your port). Set
-  `RDB_VERIFY_NAME=<job-id>-builder` on every `control-rdb` call, so other jobs
-  never drive your browser, and run `control-rdb stop` with the same name when
-  you're done. Never kill processes by name.
+- For criteria you can see on a page, check them in the running app from the
+  worktree.
+  TODO(project): name the skill that starts a private copy of the app and a
+  headless browser, e.g. `.claude/skills/verify-app/SKILL.md`; read it first.
+  It should start the app on a free port (ignore your port) under a name
+  unique to you (`<job-id>-builder`), so other jobs never drive your browser, and
+  stop it with that name when you're done. Never kill processes by name.
 
 ## Commit, push, PR
 
