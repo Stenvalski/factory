@@ -157,6 +157,8 @@ then moves the job to `merged`; stop any agents still running for it.
 
 ## /factory run
 
+0. Run `factory/bin/dashboard` first. It starts the dashboard server on port
+   8000 unless one is already running, and opens it in the browser.
 1. Run `factory/bin/job queue`. Each line is `action  issue  job  stage  note`:
    `resume` (pick it up from its stage), `new` (no job yet), `hold` (no free
    slot), `wait` (needs the author or you) or `skip`. The script enforces
@@ -186,7 +188,7 @@ as `resume`: run `factory/bin/job advance <id> intake` and go to **intake**.
 
 ## /factory run <n>
 
-Run one issue with the same steps. If `factory/bin/job queue` shows a job for
+Run one issue with the same steps, starting with `factory/bin/dashboard`. If `factory/bin/job queue` shows a job for
 it, resume that job; otherwise `factory/bin/job create <n>`. Finish with the
 summary line for that job.
 
